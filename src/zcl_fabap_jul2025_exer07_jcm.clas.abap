@@ -1,0 +1,31 @@
+CLASS zcl_fabap_jul2025_exer07_jcm DEFINITION
+  PUBLIC
+  FINAL
+  CREATE PUBLIC .
+
+  PUBLIC SECTION.
+    INTERFACES if_amdp_marker_hdb.
+
+    TYPES tt_conn TYPE STANDARD TABLE OF zi_fabap_exer05_jcm .
+
+    CLASS-METHODS get_data
+        FOR TABLE FUNCTION zi_fabap_exer05_jcm .
+
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS ZCL_FABAP_JUL2025_EXER07_JCM IMPLEMENTATION.
+
+
+   METHOD get_data BY DATABASE FUNCTION
+   FOR HDB LANGUAGE SQLSCRIPT
+   USING /dmo/booking.
+
+    RETURN select * from "/DMO/BOOKING"
+    WHERE client = session_context('CLIENT');
+
+  ENDMETHOD.
+ENDCLASS.
